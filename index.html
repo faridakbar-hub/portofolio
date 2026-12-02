@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FARID AKBAR // CYBERNETIC HARDWARE PORTFOLIO</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Orbitron (Judul Futuristik), Rajdhani (Subjudul), JetBrains Mono (Kode/Terminal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            bg: '#050a14',
+                            panel: '#0a1326',
+                            panelLight: '#0f1d38',
+                            cyan: '#00f3ff',
+                            blue: '#0066ff',
+                            dim: '#1e3a5f',
+                            text: '#cbd5e1'
+                        }
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pengaturan Dasar & Latar Belakang */
+        body {
+            background-color: #050a14;
+            color: #cbd5e1;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar Cyber */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050a14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0066ff;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f3ff;
+        }
+
+        /* Efek Scanline CRT Halus */
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 243, 255, 0.03) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        /* Sudut Terpotong Khas Cyberpunk (Clip-Path) */
+        .cyber-clip {
+            clip-path: polygon(
+                0 14px, 
+                14px 0, 
+                100% 0, 
+                100% calc(100% - 14px), 
+                calc(100% - 14px) 100%, 
+                0 100%
+            );
+        }
+
+        .cyber-clip-sm {
+            clip-path: polygon(
+                0 8px, 
+                8px 0, 
+                100% 0, 
+                100% calc(100% - 8px), 
+                calc(100% - 8px) 100%, 
+                0 100%
+            );
+        }
+
+        /* Border & Glow Neon Biru/Cyan */
+        .cyber-card {
+            background: rgba(10, 19, 38, 0.85);
+            border: 1px solid rgba(0, 243, 255, 0.25);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .cyber-card:hover {
+            border-color: #00f3ff;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.2), inset 0 0 15px rgba(0, 102, 255, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 25px rgba(0, 102, 255, 0.5);
+        }
+
+        .neon-border-glow {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.35);
+        }
+
+        /* Efek Glitch pada Hover Navigasi & Judul */
+        .glitch-hover:hover {
+            animation: glitch-anim 0.3s infinite;
+            color: #00f3ff;
+        }
+
+        @keyframes glitch-anim {
+            0% { transform: translate(0); text-shadow: -2px 0 #0066ff, 2px 0 #00f3ff; }
+            25% { transform: translate(-2px, 1px); text-shadow: 2px 0 #0066ff, -2px 0 #00f3ff; }
+            50% { transform: translate(2px, -1px); text-shadow: -2px 0 #00f3ff, 2px 0 #0066ff; }
+            75% { transform: translate(-1px, -1px); text-shadow: 2px 0 #00f3ff, -2px 0 #0066ff; }
+            100% { transform: translate(0); }
+        }
+
+        /* Animasi Radar / Rotasi HUD Avatar */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spin-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 18s linear infinite;
+        }
+        .animate-spin-reverse {
+            animation: spin-reverse 12s linear infinite;
+        }
+
+        /* Kursor Ketik Berkedip */
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Pola Grid Latar Belakang */
+        .cyber-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="cyber-grid-bg selection:bg-cyber-cyan selection:text-cyber-bg">
+
+    <!-- Overlay Scanline CRT -->
+    <div class="scanlines"></div>
+
+    <!-- Canvas Latar Belakang Jaringan Partikel/Sirkuit Interaktif -->
+    <canvas id="circuit-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- NAVBAR STICKY -->
+    <header class="sticky top-0 z-50 bg-cyber-bg/85 backdrop-blur-md border-b border-cyber-cyan/25">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / System Tag -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 bg-cyber-blue/20 border border-cyber-cyan flex items-center justify-center cyber-clip-sm group-hover:bg-cyber-cyan/20 transition">
+                        <i class="fa-solid fa-microchip text-cyber-cyan text-sm"></i>
+                    </div>
+                    <div>
+                        <span class="font-orbitron font-bold text-white tracking-wider text-base sm:text-lg block leading-none">
+                            FARID<span class="text-cyber-cyan">.SYS</span>
+                        </span>
+                        <span class="font-mono text-[10px] text-cyber-cyan/70 tracking-widest">NODE // v2.06</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8 font-mono text-sm">
+                    <a href="#hero" class="text-slate-300 glitch-hover transition py-1">[01] BERANDA</a>
+                    <a href="#skills" class="text-slate-300 glitch-hover transition py-1">[02] KEAHLIAN</a>
+                    <a href="#experience" class="text-slate-300 glitch-hover transition py-1">[03] LOG_PKL</a>
+                    <a href="#contact" class="px-4 py-1.5 bg-cyber-cyan/10 border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg font-semibold transition cyber-clip-sm">
+                        COMM_LINK
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 text-cyber-cyan border border-cyber-cyan/40 rounded hover:bg-cyber-cyan/10">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cyber-panel border-b border-cyber-cyan/30 px-4 pt-2 pb-4 space-y-2 font-mono text-sm">
+            <a href="#hero" class="mobile-link block py-2 px-3 rounded hover:bg-cyber-cyan/10 text-cyber-cyan">[01] // BERANDA</a>
+            <a href="#skills" class="mobile-link block py-2 px-3 rounded hover:bg-cyber-cyan/10 text-slate-200">[02] // KEAHLIAN_HARDWARE</a>
+            <a href="#experience" class="mobile-link block py-2 px-3 rounded hover:bg-cyber-cyan/10 text-slate-200">[03] // LOG_PKL_&_PROYEK</a>
+            <a href="#contact" class="mobile-link block py-2 px-3 rounded bg-cyber-cyan/20 text-cyber-cyan font-bold">[04] // TERMINAL_KONTAK</a>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="relative z-10">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="min-h-[88vh] flex items-center py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+                
+                <!-- Kolom Kiri: Identitas & Typing Animation -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyber-blue/15 border border-cyber-cyan/40 font-mono text-xs text-cyber-cyan">
+                        <span class="w-2 h-2 rounded-full bg-cyber-cyan animate-ping"></span>
+                        <span>STATUS: ONLINE // HARDWARE &amp; EMBEDDED UNIT</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="font-mono text-cyber-cyan text-sm sm:text-base tracking-widest uppercase">
+                            &gt; INISIALISASI PROFIL PENGGUNA...
+                        </p>
+                        <h1 class="font-orbitron font-black text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight">
+                            FARID <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan to-cyber-blue neon-text-cyan">AKBAR</span>
+                        </h1>
+                        <h2 class="font-rajdhani font-bold text-xl sm:text-2xl text-slate-200 tracking-wide">
+                            Mahasiswa Teknik Informatika <span class="text-cyber-cyan">|</span> Hardware &amp; Embedded Systems Enthusiast
+                        </h2>
+                    </div>
+
+                    <!-- Kotak Efek Ketik (Typing Effect) -->
+                    <div class="bg-cyber-panel/90 border-l-4 border-cyber-cyan p-4 rounded-r-lg font-mono text-sm sm:text-base text-slate-300 shadow-lg">
+                        <span class="text-cyber-cyan mr-2">$</span>
+                        <span id="typing-text" class="text-white"></span><span class="cursor-blink text-cyber-cyan font-bold">_</span>
+                    </div>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Berfokus pada integrasi perangkat keras dan perangkat lunak. Berpengalaman dalam perancangan rangkaian elektronik, perakitan dan penyolderan presisi PCB, serta pengembangan sistem mikrokontroler berbasis <span class="text-cyber-cyan font-semibold">Arduino Uno</span>.
+                    </p>
+
+                    <!-- Tombol Aksi -->
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#skills" class="px-6 py-3.5 bg-gradient-to-r from-cyber-blue to-cyber-cyan text-cyber-bg font-orbitron font-bold text-sm tracking-wider cyber-clip hover:brightness-110 transition flex items-center gap-2 shadow-[0_0_20px_rgba(0,243,255,0.4)]">
+                            <i class="fa-solid fa-microchip"></i> EKSPLORASI SKILL
+                        </a>
+                        <a href="#experience" class="px-6 py-3.5 bg-cyber-panel border border-cyber-cyan/60 text-cyber-cyan font-orbitron font-bold text-sm tracking-wider cyber-clip hover:bg-cyber-cyan/15 transition flex items-center gap-2">
+                            <i class="fa-solid fa-folder-open"></i> REKAM JEJAK PKL
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Avatar / HUD Futuristik -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+                        <!-- Cincin HUD Berputar Luar -->
+                        <div class="absolute inset-0 rounded-full border-2 border-dashed border-cyber-cyan/40 animate-spin-slow"></div>
+                        <!-- Cincin HUD Berputar Dalam -->
+                        <div class="absolute inset-4 rounded-full border border-cyber-blue/70 border-t-cyber-cyan border-b-cyber-cyan animate-spin-reverse"></div>
+                        
+                        <!-- Hexagon / Panel Inti Avatar -->
+                        <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-full bg-gradient-to-b from-cyber-panelLight to-cyber-bg border-2 border-cyber-cyan flex flex-col items-center justify-center shadow-[0_0_35px_rgba(0,243,255,0.25)] overflow-hidden">
+                            <!-- Ilustrasi SVG Mikrokontroler / Cyber Core -->
+                            <svg class="w-28 h-28 text-cyber-cyan drop-shadow-[0_0_8px_rgba(0,243,255,0.8)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="25" y="25" width="50" height="50" rx="6" stroke="currentColor" stroke-width="2.5" fill="rgba(0,243,255,0.08)"/>
+                                <rect x="35" y="35" width="30" height="30" rx="2" stroke="#0066ff" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="7" fill="currentColor"/>
+                                <!-- Pin Kiri & Kanan -->
+                                <path d="M12 35H25M12 50H25M12 65H25M75 35H88M75 50H88M75 65H88" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- Pin Atas & Bawah -->
+                                <path d="M35 12V25M50 12V25M65 12V25M35 75V88M50 75V88M65 75V88" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="font-mono text-xs text-cyber-cyan mt-2 tracking-widest">ID: FA-TI-01</span>
+                            <span class="font-mono text-[10px] text-slate-400">ATMEGA328P // READY</span>
+                        </div>
+
+                        <!-- Badge Telemetry Mengambang -->
+                        <div class="absolute -top-2 -right-2 bg-cyber-panel border border-cyber-cyan px-3 py-1.5 rounded font-mono text-xs text-cyber-cyan shadow-lg">
+                            <i class="fa-solid fa-bolt mr-1"></i> 5.0V VCC
+                        </div>
+                        <div class="absolute -bottom-2 -left-2 bg-cyber-panel border border-cyber-blue px-3 py-1.5 rounded font-mono text-xs text-blue-300 shadow-lg">
+                            <i class="fa-solid fa-wave-square mr-1 text-cyber-cyan"></i> 16 MHz CLOCK
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. SECTION KEAHLIAN & TEKNOLOGI (HUD SKILL CARDS) -->
+        <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <!-- Header Section -->
+            <div class="mb-12 border-b border-cyber-cyan/25 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="font-mono text-cyber-cyan text-xs tracking-widest block mb-1">// MODUL_KEMAMPUAN_TEKNIS</span>
+                    <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white">
+                        KEAHLIAN <span class="text-cyber-cyan">&amp;</span> PERANGKAT KERAS
+                    </h2>
+                </div>
+                <span class="font-mono text-xs text-slate-400">DIAGNOSTIK SISTEM: OPTIMAL [4/4 MODUL]</span>
+            </div>
+
+            <!-- Grid 4 Kartu Skill Utama -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Skill 1: Arduino Uno -->
+                <div class="cyber-card cyber-clip p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/50 flex items-center justify-center text-cyber-cyan text-xl">
+                                    <i class="fa-solid fa-microchip"></i>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[11px] text-cyber-cyan tracking-wider">MODUL_01 // MIKROKONTROLER</span>
+                                    <h3 class="font-orbitron font-bold text-xl text-white">Arduino Uno</h3>
+                                </div>
+                            </div>
+                            <span class="font-mono text-xs px-2.5 py-1 bg-cyber-blue/20 border border-cyber-cyan/40 text-cyber-cyan rounded">92%</span>
+                        </div>
+                        <p class="text-slate-300 text-base leading-relaxed mb-6">
+                            Pemrograman mikrokontroler berbasis C/C++ (Arduino IDE), pembacaan data sensor analog/digital, kontrol aktuator (servo, relay, motor), serta komunikasi serial UART/I2C.
+                        </p>
+                    </div>
+                    <!-- Progress Bar HUD -->
+                    <div>
+                        <div class="flex justify-between font-mono text-[11px] text-slate-400 mb-1.5">
+                            <span>KAPASITAS_SISTEM</span>
+                            <span class="text-cyber-cyan">C/C++ // EMBEDDED</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-cyber-bg rounded-full overflow-hidden border border-cyber-cyan/30 p-0.5">
+                            <div class="h-full bg-gradient-to-r from-cyber-blue to-cyber-cyan rounded-full shadow-[0_0_10px_#00f3ff]" style="width: 92%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 2: Perakitan PCB -->
+                <div class="cyber-card cyber-clip p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/50 flex items-center justify-center text-cyber-cyan text-xl">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[11px] text-cyber-cyan tracking-wider">MODUL_02 // HARDWARE ASSEMBLY</span>
+                                    <h3 class="font-orbitron font-bold text-xl text-white">Perakitan PCB</h3>
+                                </div>
+                            </div>
+                            <span class="font-mono text-xs px-2.5 py-1 bg-cyber-blue/20 border border-cyber-cyan/40 text-cyber-cyan rounded">90%</span>
+                        </div>
+                        <p class="text-slate-300 text-base leading-relaxed mb-6">
+                            Pemasangan komponen elektronika <span class="text-white font-semibold">Through-Hole (THT)</span> maupun <span class="text-white font-semibold">Surface Mount (SMD)</span> secara presisi, manajemen tata letak komponen, serta pengujian fungsionalitas papan sirkuit.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-mono text-[11px] text-slate-400 mb-1.5">
+                            <span>KAPASITAS_SISTEM</span>
+                            <span class="text-cyber-cyan">THT &amp; SMD MOUNTING</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-cyber-bg rounded-full overflow-hidden border border-cyber-cyan/30 p-0.5">
+                            <div class="h-full bg-gradient-to-r from-cyber-blue to-cyber-cyan rounded-full shadow-[0_0_10px_#00f3ff]" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 3: Rangkaian PCB -->
+                <div class="cyber-card cyber-clip p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/50 flex items-center justify-center text-cyber-cyan text-xl">
+                                    <i class="fa-solid fa-diagram-project"></i>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[11px] text-cyber-cyan tracking-wider">MODUL_03 // CIRCUIT DESIGN</span>
+                                    <h3 class="font-orbitron font-bold text-xl text-white">Rangkaian PCB</h3>
+                                </div>
+                            </div>
+                            <span class="font-mono text-xs px-2.5 py-1 bg-cyber-blue/20 border border-cyber-cyan/40 text-cyber-cyan rounded">88%</span>
+                        </div>
+                        <p class="text-slate-300 text-base leading-relaxed mb-6">
+                            Perancangan diagram skematik, perutean jalur sirkuit (PCB routing), pembacaan datasheet komponen, serta analisis arus dan tegangan pada rangkaian elektronika terpadu.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-mono text-[11px] text-slate-400 mb-1.5">
+                            <span>KAPASITAS_SISTEM</span>
+                            <span class="text-cyber-cyan">SCHEMATIC &amp; ROUTING</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-cyber-bg rounded-full overflow-hidden border border-cyber-cyan/30 p-0.5">
+                            <div class="h-full bg-gradient-to-r from-cyber-blue to-cyber-cyan rounded-full shadow-[0_0_10px_#00f3ff]" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 4: Solder -->
+                <div class="cyber-card cyber-clip p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/50 flex items-center justify-center text-cyber-cyan text-xl">
+                                    <i class="fa-solid fa-fire-flame-curved"></i>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[11px] text-cyber-cyan tracking-wider">MODUL_04 // PRECISION SOLDERING</span>
+                                    <h3 class="font-orbitron font-bold text-xl text-white">Solder</h3>
+                                </div>
+                            </div>
+                            <span class="font-mono text-xs px-2.5 py-1 bg-cyber-blue/20 border border-cyber-cyan/40 text-cyber-cyan rounded">95%</span>
+                        </div>
+                        <p class="text-slate-300 text-base leading-relaxed mb-6">
+                            Teknik penyolderan presisi tinggi untuk sambungan kuat dan bersih, pelepasan komponen (desoldering/rework), serta pelacakan dan perbaikan jalur putus (troubleshooting hardware).
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-mono text-[11px] text-slate-400 mb-1.5">
+                            <span>KAPASITAS_SISTEM</span>
+                            <span class="text-cyber-cyan">REWORK &amp; TROUBLESHOOTING</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-cyber-bg rounded-full overflow-hidden border border-cyber-cyan/30 p-0.5">
+                            <div class="h-full bg-gradient-to-r from-cyber-blue to-cyber-cyan rounded-full shadow-[0_0_10px_#00f3ff]" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. SECTION PENGALAMAN PKL & PROJECT SHOWCASE -->
+        <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <!-- Header Section -->
+            <div class="mb-12 border-b border-cyber-cyan/25 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="font-mono text-cyber-cyan text-xs tracking-widest block mb-1">// ARSIP_REKAM_JEJAK</span>
+                    <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white">
+                        PENGALAMAN <span class="text-cyber-cyan">&amp;</span> PROYEK
+                    </h2>
+                </div>
+                <span class="font-mono text-xs text-slate-400">VERIFIED_RECORDS // 03 ENTRI</span>
+            </div>
+
+            <!-- Kartu Utama: Pengalaman PKL di Insan Cendekia Madani -->
+            <div class="cyber-card cyber-clip p-6 sm:p-8 mb-8 border-l-4 border-l-cyber-cyan bg-gradient-to-r from-cyber-panelLight/90 to-cyber-panel/80">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-cyber-cyan/15 border border-cyber-cyan/50 rounded font-mono text-xs text-cyber-cyan mb-2">
+                            <i class="fa-solid fa-building-shield"></i> [EXPERIENCE_LOG // PKL]
+                        </div>
+                        <h3 class="font-orbitron font-bold text-2xl sm:text-3xl text-white">
+                            Praktik Kerja Lapangan (PKL)
+                        </h3>
+                        <p class="font-rajdhani font-bold text-xl text-cyber-cyan mt-0.5">
+                            Insan Cendekia Madani
+                        </p>
+                    </div>
+                    <div class="font-mono text-xs bg-cyber-bg/90 border border-cyber-blue/50 px-4 py-2.5 rounded-lg text-slate-300 self-start">
+                        <span class="text-cyber-cyan block font-bold">DIVISI TEKNIS &amp; INFRASTRUKTUR</span>
+                        <span>STATUS: SELESAI // TERVERIFIKASI</span>
+                    </div>
+                </div>
+
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+                    Terlibat aktif dalam dukungan teknis operasional, pemeliharaan perangkat keras dan infrastruktur IT, perakitan serta perbaikan modul elektronik, hingga membantu implementasi solusi teknologi terapan di lingkungan <strong class="text-white">Insan Cendekia Madani</strong>. Mengasah ketelitian kerja lapangan, pemecahan masalah teknis secara cepat, dan kolaborasi tim.
+                </p>
+
+                <!-- Tag Poin Kontribusi -->
+                <div class="flex flex-wrap gap-2.5 font-mono text-xs">
+                    <span class="px-3 py-1.5 bg-cyber-bg border border-cyber-cyan/30 text-cyber-cyan rounded-md">
+                        #Pemeliharaan_Perangkat_Keras
+                    </span>
+                    <span class="px-3 py-1.5 bg-cyber-bg border border-cyber-cyan/30 text-cyber-cyan rounded-md">
+                        #Dukungan_Infrastruktur_IT
+                    </span>
+                    <span class="px-3 py-1.5 bg-cyber-bg border border-cyber-cyan/30 text-cyber-cyan rounded-md">
+                        #Troubleshooting_Sistem
+                    </span>
+                    <span class="px-3 py-1.5 bg-cyber-bg border border-cyber-cyan/30 text-cyber-cyan rounded-md">
+                        #Implementasi_Elektronika
+                    </span>
+                </div>
+            </div>
+
+            <!-- 2 Kartu Proyek Showcase Pendukung -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Proyek 1 -->
+                <div class="cyber-card cyber-clip p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs px-2.5 py-1 bg-cyber-blue/20 border border-cyber-blue text-blue-300 rounded">
+                                [PROJECT_LOG // 01]
+                            </span>
+                            <i class="fa-solid fa-robot text-cyber-cyan text-lg"></i>
+                        </div>
+                        <h4 class="font-orbitron font-bold text-xl text-white mb-2">
+                            Sistem Otomasi &amp; Monitoring Berbasis Arduino Uno
+                        </h4>
+                        <p class="text-slate-300 text-base leading-relaxed mb-5">
+                            Prototipe kendali otomatis yang mengintegrasikan berbagai modul sensor dan aktuator relay menggunakan mikrokontroler Arduino Uno untuk efisiensi pemantauan kondisi lingkungan secara real-time.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-cyber-cyan/15 flex flex-wrap gap-2 font-mono text-xs text-cyber-cyan">
+                        <span>[Arduino Uno]</span>
+                        <span>[C/C++]</span>
+                        <span>[Sensor &amp; Relay]</span>
+                    </div>
+                </div>
+
+                <!-- Proyek 2 -->
+                <div class="cyber-card cyber-clip p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs px-2.5 py-1 bg-cyber-blue/20 border border-cyber-blue text-blue-300 rounded">
+                                [PROJECT_LOG // 02]
+                            </span>
+                            <i class="fa-solid fa-wave-square text-cyber-cyan text-lg"></i>
+                        </div>
+                        <h4 class="font-orbitron font-bold text-xl text-white mb-2">
+                            Perancangan &amp; Perakitan Modul PCB Custom
+                        </h4>
+                        <p class="text-slate-300 text-base leading-relaxed mb-5">
+                            Desain skematik rangkaian catu daya dan antarmuka sensor ke dalam papan PCB mandiri, dilanjutkan dengan proses perakitan komponen dan penyolderan presisi untuk menghasilkan modul siap pakai yang ringkas.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-cyber-cyan/15 flex flex-wrap gap-2 font-mono text-xs text-cyber-cyan">
+                        <span>[Rangkaian PCB]</span>
+                        <span>[Perakitan Komponen]</span>
+                        <span>[Solder Presisi]</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. SECTION KONTAK / TERMINAL COMM-LINK -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="mb-12 border-b border-cyber-cyan/25 pb-4">
+                <span class="font-mono text-cyber-cyan text-xs tracking-widest block mb-1">// SALURAN_KOMUNIKASI_TERENKRIPSI</span>
+                <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white">
+                    TERMINAL <span class="text-cyber-cyan">COMM-LINK</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Kolom Kiri: Info & Tautan Sosial Media -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="cyber-card cyber-clip p-6 space-y-4">
+                        <h3 class="font-orbitron font-bold text-lg text-white flex items-center gap-2">
+                            <i class="fa-solid fa-satellite-dish text-cyber-cyan"></i> JARINGAN KONEKSI
+                        </h3>
+                        <p class="text-slate-300 text-base leading-relaxed">
+                            Tertarik berdiskusi seputar proyek <span class="text-cyber-cyan">Arduino</span>, perakitan rangkaian elektronik, atau peluang kolaborasi di bidang Teknik Informatika? Hubungi saya melalui kanal berikut:
+                        </p>
+
+                        <!-- Daftar Social Links -->
+                        <div class="space-y-3 pt-2 font-mono text-sm">
+                            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded bg-cyber-bg/90 border border-cyber-cyan/25 hover:border-cyber-cyan hover:text-cyber-cyan transition group">
+                                <span class="flex items-center gap-3">
+                                    <i class="fa-brands fa-github text-lg text-cyber-cyan"></i>
+                                    <span>GITHUB // REPOSITORY</span>
+                                </span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100"></i>
+                            </a>
+
+                            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded bg-cyber-bg/90 border border-cyber-cyan/25 hover:border-cyber-cyan hover:text-cyber-cyan transition group">
+                                <span class="flex items-center gap-3">
+                                    <i class="fa-brands fa-instagram text-lg text-cyber-cyan"></i>
+                                    <span>INSTAGRAM // @faridakbar</span>
+                                </span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100"></i>
+                            </a>
+
+                            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded bg-cyber-bg/90 border border-cyber-cyan/25 hover:border-cyber-cyan hover:text-cyber-cyan transition group">
+                                <span class="flex items-center gap-3">
+                                    <i class="fa-brands fa-whatsapp text-lg text-cyber-cyan"></i>
+                                    <span>WHATSAPP // DIRECT_MSG</span>
+                                </span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100"></i>
+                            </a>
+
+                            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded bg-cyber-bg/90 border border-cyber-cyan/25 hover:border-cyber-cyan hover:text-cyber-cyan transition group">
+                                <span class="flex items-center gap-3">
+                                    <i class="fa-brands fa-linkedin text-lg text-cyber-cyan"></i>
+                                    <span>LINKEDIN // FARID AKBAR</span>
+                                </span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Form Interaktif Bergaya Terminal Command Prompt -->
+                <div class="lg:col-span-7">
+                    <div class="bg-cyber-panel border border-cyber-cyan/40 rounded-lg overflow-hidden shadow-[0_0_30px_rgba(0,102,255,0.2)]">
+                        <!-- Top Bar Terminal -->
+                        <div class="bg-cyber-bg px-4 py-2.5 border-b border-cyber-cyan/30 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-400/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-cyber-cyan"></span>
+                                <span class="font-mono text-xs text-slate-400 ml-2">root@farid-akbar:~/comm-link#</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-cyber-cyan">SSH_SECURE</span>
+                        </div>
+
+                        <!-- Form Terminal -->
+                        <form id="terminal-form" class="p-6 space-y-4 font-mono text-sm">
+                            <div>
+                                <label for="sender-name" class="block text-cyber-cyan text-xs mb-1.5">
+                                    &gt; INPUT_NAMA_PENGIRIM:
+                                </label>
+                                <input type="text" id="sender-name" required placeholder="Masukkan nama Anda..." 
+                                    class="w-full bg-cyber-bg/90 border border-cyber-cyan/30 focus:border-cyber-cyan rounded px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:shadow-[0_0_10px_rgba(0,243,255,0.25)] transition">
+                            </div>
+
+                            <div>
+                                <label for="sender-email" class="block text-cyber-cyan text-xs mb-1.5">
+                                    &gt; INPUT_ALAMAT_EMAIL:
+                                </label>
+                                <input type="email" id="sender-email" required placeholder="nama@domain.com" 
+                                    class="w-full bg-cyber-bg/90 border border-cyber-cyan/30 focus:border-cyber-cyan rounded px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:shadow-[0_0_10px_rgba(0,243,255,0.25)] transition">
+                            </div>
+
+                            <div>
+                                <label for="sender-message" class="block text-cyber-cyan text-xs mb-1.5">
+                                    &gt; PAKET_PESAN_TRANSMISI:
+                                </label>
+                                <textarea id="sender-message" rows="4" required placeholder="Tulis pesan atau detail proyek di sini..." 
+                                    class="w-full bg-cyber-bg/90 border border-cyber-cyan/30 focus:border-cyber-cyan rounded px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:shadow-[0_0_10px_rgba(0,243,255,0.25)] transition"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 bg-gradient-to-r from-cyber-blue to-cyber-cyan text-cyber-bg font-orbitron font-bold tracking-wider cyber-clip-sm hover:brightness-110 transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane"></i> EKSEKUSI_PENGIRIMAN_PESAN
+                            </button>
+
+                            <!-- Output Log Terminal (Pengganti alert()) -->
+                            <div id="terminal-output" class="hidden mt-4 p-3.5 rounded bg-cyber-bg border border-cyber-cyan text-xs leading-relaxed"></div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-cyber-cyan/20 bg-cyber-bg/90 py-8 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-400">
+            <div>
+                &copy; <span id="current-year"></span> <span class="text-cyber-cyan font-bold">FARID AKBAR</span>. ALL SYSTEMS OPERATIONAL.
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyber-cyan"></span>
+                <span>TEKNIK INFORMATIKA // CYBER_BLUE EDITION</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTERAKTIF -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Set Tahun Dinamis di Footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 2. Toggle Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 3. Efek Mengetik (Typing Animation) di Hero Section
+            const phrases = [
+                "Merancang sirkuit PCB presisi & sistem berbasis Arduino Uno.",
+                "Mahasiswa Teknik Informatika dengan keahlian hardware & embedded.",
+                "Perakitan komponen THT/SMD dan penyolderan tingkat lanjut.",
+                "Siap berinovasi menggabungkan kode dan perangkat keras."
+            ];
+            const typingElement = document.getElementById('typing-text');
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function typeLoop() {
+                const currentPhrase = phrases[phraseIndex];
+                
+                if (isDeleting) {
+                    typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typeSpeed = isDeleting ? 30 : 55;
+
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    typeSpeed = 2000; // Jeda setelah kalimat selesai diketik
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    typeSpeed = 400;
+                }
+
+                setTimeout(typeLoop, typeSpeed);
+            }
+            typeLoop();
+
+            // 4. Simulasi Terminal Form Pengiriman Pesan (Tanpa alert())
+            const terminalForm = document.getElementById('terminal-form');
+            const terminalOutput = document.getElementById('terminal-output');
+
+            terminalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('sender-name').value.trim();
+                const email = document.getElementById('sender-email').value.trim();
+                const message = document.getElementById('sender-message').value.trim();
+
+                terminalOutput.classList.remove('hidden');
+                terminalOutput.innerHTML = `
+                    <p class="text-cyber-cyan font-bold mb-1">[OK] TRANSMISI BERHASIL DIKIRIM!</p>
+                    <p class="text-slate-300">&gt; PENGIRIM : <span class="text-white">${escapeHTML(name)}</span> (${escapeHTML(email)})</p>
+                    <p class="text-slate-300">&gt; STATUS   : Paket pesan telah diteruskan ke node Farid Akbar.</p>
+                `;
+                terminalForm.reset();
+            });
+
+            // Fungsi sanitasi sederhana untuk output teks
+            function escapeHTML(str) {
+                return str.replace(/[&<>'"]/g, tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag]));
+            }
+
+            // 5. Animasi Canvas Latar Belakang Jaringan Partikel/Node Cyber Biru
+            const canvas = document.getElementById('circuit-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles;
+
+            function initCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                
+                // Jumlah partikel menyesuaikan ukuran layar agar ringan di mobile
+                const particleCount = Math.min(Math.floor((width * height) / 18000), 65);
+                particles = [];
+
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.6,
+                        vy: (Math.random() - 0.5) * 0.6,
+                        size: Math.random() * 2 + 1
+                    });
+                }
+            }
+
+            function drawParticles() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // Pantulkan di tepi layar
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    // Gambar titik node cyan
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = '#00f3ff';
+                    ctx.fill();
+
+                    // Hubungkan node terdekat seperti jalur sirkuit
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(0, 243, 255, ${0.22 * (1 - dist / 130)})`;
+                            ctx.lineWidth = 1;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(drawParticles);
+            }
+
+            window.addEventListener('resize', initCanvas);
+            initCanvas();
+            drawParticles();
+        });
+    </script>
+</body>
+</html>
